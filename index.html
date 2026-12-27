@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cambridge IGCSE Hindi as a Second Language (0549) - Examination Portal</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Google Material Symbols Outlined -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <link rel="stylesheet" href="/static/css/styles.css?v=20261226c">
+</head>
+<body>
+    <!-- Top Header -->
+    <header class="app-header">
+        <div class="header-container">
+            <div class="logo-area">
+                <div class="logo-crest">
+                    <span class="material-symbols-outlined crest-icon">school</span>
+                </div>
+                <div>
+                    <div class="logo-title">Cambridge Assessment International Education</div>
+                    <div class="logo-subtitle">IGCSE Hindi as a Second Language (0549) &bull; Examination Standards 2026–2028</div>
+                </div>
+            </div>
+            <nav class="nav-links">
+                <a href="/" class="nav-link active">
+                    <span class="material-symbols-outlined nav-icon">dashboard</span>Dashboard
+                </a>
+                <a href="/syllabus" class="nav-link">
+                    <span class="material-symbols-outlined nav-icon">menu_book</span>Syllabus &amp; Rubrics
+                </a>
+                <button class="btn btn-primary btn-sm" onclick="scrollToGenerator()">
+                    <span class="material-symbols-outlined btn-icon">add_circle</span>Create New Paper
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Hero Overview -->
+        <section class="hero-card">
+            <div class="hero-content">
+                <div class="tag-row">
+                    <span class="badge badge-official">Official Cambridge Exemplar Matrix</span>
+                    <span class="badge badge-neutral">Syllabus 0549/01</span>
+                    <span class="badge badge-neutral">Paper 1: Reading &amp; Writing</span>
+                </div>
+                <h1 class="hero-heading">Cambridge IGCSE Hindi 0549 Examination Portal</h1>
+                <p class="hero-description">
+                    Complete examination practice platform aligned with the 2026, 2027, and 2028 Cambridge syllabus. Includes all 6 official exam exercises (60 Marks, 2 Hours), printable candidate booklets, full PDF exports, handwritten script photo attachments, and official band criteria mark schemes.
+                </p>
+                <div class="hero-actions">
+                    <button class="btn btn-primary btn-md" onclick="scrollToGenerator()">
+                        <span class="material-symbols-outlined btn-icon">tune</span>Generate Custom Board Paper
+                    </button>
+                    <a href="/paper/specimen-2027" class="btn btn-secondary btn-md">
+                        <span class="material-symbols-outlined btn-icon">article</span>View 2027 Specimen Exemplar
+                    </a>
+                </div>
+            </div>
+            <div class="hero-features">
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <span class="material-symbols-outlined">assignment</span>
+                    </div>
+                    <div>
+                        <strong>Exact 6-Exercise Board Specification</strong>
+                        <span>Short answers, multiple matching, note-making, 3-option MCQs, and two extended writings.</span>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <span class="material-symbols-outlined">checklist</span>
+                    </div>
+                    <div>
+                        <strong>Tiered Assessment Calibration</strong>
+                        <span>Select Foundation (सरल), Standard (मध्यम), or Challenging Extension (कठिन).</span>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <span class="material-symbols-outlined">photo_camera</span>
+                    </div>
+                    <div>
+                        <strong>Handwritten Script Photo Capture</strong>
+                        <span>Upload photos of Devanagari handwriting directly into your candidate booklet.</span>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <span class="material-symbols-outlined">picture_as_pdf</span>
+                    </div>
+                    <div>
+                        <strong>1-Click Whole PDF Export</strong>
+                        <span>Download authentic Cambridge Assessment A4 question papers and mark schemes.</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Paper Generator Section -->
+        <section class="generator-section" id="generator-card">
+            <div class="section-header">
+                <h3>
+                    <span class="material-symbols-outlined section-header-icon">tune</span>
+                    Generate a Custom Board Paper
+                </h3>
+                <p>Configure paper difficulty. Curriculum theme is selected randomly from authentic syllabus domains to mirror genuine examination conditions.</p>
+            </div>
+
+            <div class="generator-box">
+                <div class="generator-single-flow">
+                    <!-- Difficulty Selection -->
+                    <div class="control-group">
+                        <label class="control-label">1. Assessment Difficulty Calibration</label>
+                        <div class="difficulty-picker">
+                            <label class="radio-card">
+                                <input type="radio" name="difficulty" value="foundation">
+                                <span class="diff-tag diff-easy">Foundation (सरल)</span>
+                                <span class="diff-desc">Controlled vocabulary, direct comprehension pointers (Target: Grades C–D).</span>
+                            </label>
+                            <label class="radio-card">
+                                <input type="radio" name="difficulty" value="standard" checked>
+                                <span class="diff-tag diff-med">Standard Board Level (मध्यम)</span>
+                                <span class="diff-desc">Exact 2026–2028 Specimen Paper calibration and vocabulary depth (Target: Grades A*–B).</span>
+                            </label>
+                            <label class="radio-card">
+                                <input type="radio" name="difficulty" value="challenging">
+                                <span class="diff-tag diff-hard">Challenging Extension (कठिन)</span>
+                                <span class="diff-desc">Nuanced analytical texts, idiomatic Devanagari phrasing (Target: Distinction).</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Theme Notice (Randomized) -->
+                    <div class="random-theme-banner">
+                        <div class="random-theme-icon">
+                            <span class="material-symbols-outlined">shuffle</span>
+                        </div>
+                        <div class="random-theme-text">
+                            <strong>Random Curriculum Topic Selection</strong>
+                            <p>To preserve authentic examination unpredictability, the subject topic (e.g. Environmental Conservation, Technology &amp; Youth, Cultural Tourism, Sports &amp; Health) is automatically chosen at random upon generation.</p>
+                        </div>
+                    </div>
+
+                    <!-- Action Row -->
+                    <div class="generate-btn-row">
+                        <button id="generate-btn" class="btn btn-primary btn-lg" onclick="triggerAIGeneration()">
+                            <span class="material-symbols-outlined btn-icon">description</span>
+                            <span id="btn-text">Generate Full Question Paper &amp; Mark Scheme</span>
+                        </button>
+                        <div id="gen-loading" class="gen-loading hidden">
+                            <div class="spinner"></div>
+                            <span>Generating Cambridge question booklet and mark scheme...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Curated Specimen Papers -->
+        <section class="specimen-papers-section">
+            <div class="section-header">
+                <h3>
+                    <span class="material-symbols-outlined section-header-icon">library_books</span>
+                    Curated Board Mock Papers
+                </h3>
+                <p>Authentic question papers and mark schemes ready for immediate digital completion or offline printing.</p>
+            </div>
+
+            <div class="paper-cards-grid">
+                {% for paper in papers %}
+                <div class="paper-card">
+                    <div class="paper-card-header">
+                        <span class="badge badge-accent">{{ paper.difficulty_label.split('/')[0].strip() }}</span>
+                        <span class="paper-badge-time">
+                            <span class="material-symbols-outlined card-meta-icon">timer</span> 2 Hours &bull; 60 Marks
+                        </span>
+                    </div>
+                    <h4 class="paper-card-title">{{ paper.title }}</h4>
+                    <p class="paper-card-overview">{{ paper.description }}</p>
+                    
+                    <div class="paper-card-meta">
+                        <span>
+                            <span class="material-symbols-outlined card-meta-icon">assignment</span> 6 Exercises
+                        </span>
+                        <span>
+                            <span class="material-symbols-outlined card-meta-icon">event</span> {{ paper.year }}
+                        </span>
+                    </div>
+
+                    <div class="paper-card-actions">
+                        <a href="/paper/{{ paper.id }}?mode=interactive" class="btn btn-primary btn-sm" title="Interactive digital exam mode with instant scoring">
+                            <span class="material-symbols-outlined btn-icon">laptop_chromebook</span>Interactive Exam
+                        </a>
+                        <button onclick="downloadPaperPDF('{{ paper.id }}', this)" class="btn btn-download btn-sm" title="Download official board examination booklet PDF with proper formatting">
+                            <span class="material-symbols-outlined btn-icon">download</span>Download Paper (PDF)
+                        </button>
+                        <a href="/paper/{{ paper.id }}/official_booklet" class="btn btn-outline btn-sm" title="Preview official board examination booklet layout">
+                            <span class="material-symbols-outlined btn-icon">visibility</span>Preview Booklet
+                        </a>
+                        <a href="/paper/{{ paper.id }}?mode=print_ms" class="btn btn-secondary btn-sm" title="View Mark Scheme">
+                            <span class="material-symbols-outlined btn-icon">fact_check</span>Mark Scheme
+                        </a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <!-- Examination Specification Overview -->
+        <section class="structure-summary">
+            <h3>
+                <span class="material-symbols-outlined section-header-icon">analytics</span>
+                Cambridge IGCSE 0549 Paper 1 (60 Marks) Specification
+            </h3>
+            <div class="table-responsive">
+                <table class="spec-table">
+                    <thead>
+                        <tr>
+                            <th>Exercise</th>
+                            <th>Assessment Format</th>
+                            <th>Syllabus Focus</th>
+                            <th>Marks</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Exercise 1 (अभ्यास 1)</strong></td>
+                            <td>Short written factual answers (Q1–Q5: 1 mark each; Q6: 3 marks)</td>
+                            <td>Reading for specific information, locating concrete details</td>
+                            <td><strong>8 Marks</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Exercise 2 (अभ्यास 2)</strong></td>
+                            <td>Multiple matching (Q7a–Q7i across 4 texts A, B, C, D)</td>
+                            <td>Identifying opinions, attitudes, and comparisons across speakers</td>
+                            <td><strong>9 Marks</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Exercise 3 (अभ्यास 3)</strong></td>
+                            <td>Note-making under two structured headings (Q8: 3 marks; Q9: 4 marks)</td>
+                            <td>Extracting key points, distinguishing relevant information</td>
+                            <td><strong>7 Marks</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Exercise 4 (अभ्यास 4)</strong></td>
+                            <td>3-choice multiple choice questions (Q10–Q15)</td>
+                            <td>Understanding main ideas, implicit meanings, and writer's attitude</td>
+                            <td><strong>6 Marks</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Exercise 5 (अभ्यास 5)</strong></td>
+                            <td>Informal email to friend/relative (120–160 words, 3 bullet prompts)</td>
+                            <td>Communicating in informal register (Content: 6m, Language: 9m)</td>
+                            <td><strong>15 Marks</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Exercise 6 (अभ्यास 6)</strong></td>
+                            <td>Formal report/article/review (120–160 words, 4 stimulus quotes)</td>
+                            <td>Presenting balanced perspective in formal register (Content: 6m, Language: 9m)</td>
+                            <td><strong>15 Marks</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <div class="container footer-content">
+            <p>&copy; Cambridge Assessment International Education Exemplar Portal &bull; IGCSE Hindi as a Second Language (0549) &bull; Standard Academic Practice Tool</p>
+        </div>
+    </footer>
+
+    <script src="/static/js/main.js"></script>
+</body>
+</html>

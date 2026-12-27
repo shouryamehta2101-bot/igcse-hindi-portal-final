@@ -1,0 +1,52 @@
+/* Appended Styles for Unified Continuous Multiple Matching (Abhyas 2) */
+
+.matching-continuous-article {
+    background: #fdfbf7;
+    border: 1.5px solid var(--charcoal-200);
+    border-radius: var(--radius-md);
+    padding: 24px 28px;
+    margin-bottom: 24px;
+}
+
+.matching-unified-section {
+    margin-bottom: 20px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--charcoal-200);
+}
+
+.matching-unified-section:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.section-label-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.section-pill {
+    background: var(--crimson);
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 13px;
+    padding: 3px 10px;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-sans);
+    letter-spacing: 0.5px;
+}
+
+.section-author-name {
+    font-weight: 800;
+    font-size: 16px;
+    color: var(--crimson-dark);
+}
+
+.section-body-text {
+    font-size: 15.5px;
+    line-height: 1.85;
+    color: var(--charcoal-800);
+    text-align: justify;
+}

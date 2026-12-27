@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ paper.title }} - Cambridge Assessment Official Booklet</title>
+    <!-- Times New Roman for English, Noto Sans Devanagari for Hindi -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* =====================================================================
+           OFFICIAL CAMBRIDGE ASSESSMENT INTERNATIONAL EDUCATION BOOKLET STYLES
+           Strict Physical Page Isolation: Exactly 1 Exercise per Page Segment.
+           No two exercises ever share the same page.
+           ===================================================================== */
+        @page {
+            size: A4 portrait;
+            margin: 18mm 16mm 18mm 16mm;
+            @bottom-left {
+                content: "© Cambridge University Press & Assessment {{ paper.year or 2026 }}";
+                font-family: 'Times New Roman', Times, serif;
+                font-size: 8.5pt;
+            }
+            @bottom-right {
+                content: "[Turn over";
+                font-family: 'Times New Roman', Times, serif;
+                font-size: 8.5pt;
+            }
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 11pt;
+            line-height: 1.45;
+            color: #000000;
+            background: #ffffff;
+            -webkit-print-color-adjust: exact;
+        }
+
+        .hindi-text, .devanagari {
+            font-family: 'Noto Sans Devanagari', 'Arial Unicode MS', sans-serif;
+            line-height: 1.75;
+        }
+
+        /* Strict Page Boundary Controls */
+        .page-break {
+            page-break-before: always !important;
+            break-before: page !important;
+            clear: both;
+        }
+
+        .avoid-break {
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+
+        /* Top Header Running Indicator */
+        .page-header-running {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 9.5pt;
+            border-bottom: 1px solid #000;
+            padding-bottom: 4px;
+            margin-bottom: 18px;
+        }
+
+        .page-number {
+            font-weight: bold;
+            font-size: 11pt;
+        }
+
+        .cambridge-running-id {
+            font-size: 9pt;
+            letter-spacing: 0.5px;
+        }
+
+        /* =====================================================================
+           PAGE 1: COVER PAGE
+           ===================================================================== */
+        .cover-page {
+            min-height: 252mm;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding-top: 8mm;
+            page-break-after: always !important;
+            break-after: page !important;
+        }
+
+        .candidate-boxes-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 16px;
+        }
+
+        .candidate-boxes-table td {
+            border: 1px solid #000;
+            padding: 4px 6px;
+            font-size: 9pt;
+            vertical-align: top;
+        }
+
+        .box-label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 12px;
+            font-size: 8.5pt;
+        }
+
+        .boxes-cells {
+            display: flex;
+            gap: 2px;
+        }
+
+        .digit-cell {
+            width: 18px;
+            height: 22px;
+            border: 1px solid #000;
+            display: inline-block;
+        }
+
+        .exam-meta-block {
+            margin: 20px 0;
+        }
+
+        .syllabus-title-large {
+            font-size: 15pt;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+            margin-bottom: 2px;
+        }
+
+        .paper-number-large {
+            float: right;
+            font-size: 15pt;
+            font-weight: bold;
+        }
+
+        .paper-desc-line {
+            font-size: 11pt;
+            margin-top: 4px;
+        }
+
+        .specimen-bold-line {
+            font-size: 11.5pt;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .duration-right {
+            float: right;
+            font-weight: bold;
+            font-size: 11pt;
+        }
+
+        .notice-callout {
+            margin: 18px 0;
+            font-size: 10.5pt;
+            line-height: 1.4;
+        }
+
+        .instructions-block {
+            border-top: 1px solid #000;
+            border-bottom: 1px solid #000;
+            padding: 12px 0;
+            margin: 16px 0;
+        }
+
+        .instructions-block h3 {
+            font-size: 10.5pt;
+            font-weight: bold;
+            margin-bottom: 6px;
+            letter-spacing: 0.5px;
+        }
+
+        .instructions-block ul {
+            margin-left: 20px;
+            font-size: 10pt;
+            line-height: 1.5;
+        }
+
+        .information-block {
+            margin: 14px 0;
+        }
+
+        .information-block h3 {
+            font-size: 10.5pt;
+            font-weight: bold;
+            margin-bottom: 6px;
+            letter-spacing: 0.5px;
+        }
+
+        .information-block ul {
+            margin-left: 20px;
+            font-size: 10pt;
+            line-height: 1.5;
+        }
+
+        .cover-footer {
+            margin-top: auto;
+            border-top: 1px solid #ccc;
+            padding-top: 6px;
+            font-size: 8pt;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* =====================================================================
+           EXERCISE GENERAL STYLES
+           ===================================================================== */
+        .exercise-title-board {
+            font-family: 'Noto Sans Devanagari', sans-serif;
+            font-size: 14pt;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .rubric-board {
+            font-family: 'Noto Sans Devanagari', sans-serif;
+            font-size: 11pt;
+            margin-bottom: 14px;
+            line-height: 1.6;
+        }
+
+        .passage-heading-board {
+            font-family: 'Noto Sans Devanagari', sans-serif;
+            font-size: 12pt;
+            font-weight: bold;
+            text-align: center;
+            margin: 12px 0 14px 0;
+        }
+
+        .passage-body-board {
+            font-family: 'Noto Sans Devanagari', sans-serif;
+            font-size: 10.5pt;
+            line-height: 1.85;
+            text-align: justify;
+            margin-bottom: 18px;
+        }
+
+        .passage-body-board p {
+            margin-bottom: 10px;
+            text-indent: 18px;
+        }
+
+        /* Questions with CAIE dotted lines */
+        .q-item {
+            margin-bottom: 18px;
+            page-break-inside: avoid;
+        }
+
+        .q-text-line {
+            font-family: 'Noto Sans Devanagari', sans-serif;
+            font-size: 10.5pt;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .q-num-bold {
+            font-weight: bold;
+            min-width: 24px;
+        }
+
+        .caie-dotted-line {
+            display: flex;
+            align-items: flex-end;
+            margin-top: 8px;
+        }
+
+        .dots {
+            flex: 1;
+            border-bottom: 1px dotted #000;
+            height: 20px;
+            margin-right: 8px;
+        }
+
+        .mark-bracket {
+            font-family: 'Times New Roman', Times, serif;
+            font-weight: bold;
+            font-size: 10pt;
+            min-width: 22px;
+            text-align: right;
+        }
+
+        /* Exercise 2 Sections */
+        .sec-block-board {
+            margin-bottom: 16px;
+        }
+
+        .sec-author-line {
+            font-family: 'Noto Sans Devanagari', sans-serif;
+            font-weight: bold;
+            font-size: 11pt;
+            margin-bottom: 4px;
+        }
+
+        /* MCQs */
+        .mcq-option-line {
+            display: flex;
+            align-items: center;
+            margin: 6px 0 6px 22px;
+            font-family: 'Noto Sans Devanagari', sans-serif;
+            font-size: 10.5pt;
+        }
+
+        .mcq-box {
+            width: 14px;
+            height: 14px;
+            border: 1px solid #000;
+            display: inline-block;
+            margin-left: auto;
+            margin-right: 14px;
+        }
+
+        .mcq-letter {
+            font-weight: bold;
+            width: 22px;
+        }
+
+        /* Note-making */
+        .note-heading-title {
+            font-family: 'Noto Sans Devanagari', sans-serif;
+            font-weight: bold;
+            font-size: 11pt;
+            margin: 14px 0 8px 0;
+        }
+
+        .note-example-line {
+            font-family: 'Noto Sans Devanagari', sans-serif;
+            font-size: 10pt;
+            font-style: italic;
+            margin-left: 18px;
+            margin-bottom: 8px;
+        }
+
+        .note-dot-line {
+            display: flex;
+            align-items: center;
+            margin-left: 18px;
+            margin-bottom: 10px;
+        }
+
+        .bullet-point-char {
+            margin-right: 8px;
+            font-size: 12pt;
+        }
+
+        /* Speech bubbles for Ex 6 */
+        .speech-quote-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin: 14px 0;
+        }
+
+        .speech-quote-box {
+            border: 1px solid #000;
+            border-radius: 8px;
+            padding: 10px 12px;
+            font-family: 'Noto Sans Devanagari', sans-serif;
+            font-size: 10pt;
+            line-height: 1.4;
+            background: #fafafa;
+        }
+
+        /* Full Lined Essay Paper for Ex 5 and Ex 6 */
+        .essay-lined-block {
+            margin-top: 14px;
+        }
+
+        .essay-single-line {
+            border-bottom: 1px dotted #000;
+            height: 28px;
+            width: 100%;
+        }
+
+        /* On-screen Print Bar */
+        .screen-print-bar {
+            background: #243b53;
+            color: #ffffff;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            font-family: sans-serif;
+        }
+
+        .screen-print-bar a, .screen-print-bar button {
+            background: #ffffff;
+            color: #102a43;
+            padding: 6px 14px;
+            border-radius: 4px;
+            font-weight: bold;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            margin-left: 8px;
+        }
+
+        @media print {
+            .screen-print-bar {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- On-screen Action Bar -->
+    <div class="screen-print-bar no-print">
+        <div>
+            <strong>Official Cambridge Examination Booklet</strong> &bull; {{ paper.title }}
+        </div>
+        <div>
+            <button onclick="downloadPaperPDF('{{ paper.id }}', this)">Download Question Paper (PDF)</button>
+            <button onclick="window.print()">Print Booklet</button>
+            <a href="/paper/{{ paper.id }}">Back to Interactive Portal</a>
+        </div>
+    </div>
+
+    <!-- ===================================================================
+         PAGE 1: OFFICIAL CAIE COVER PAGE ONLY
+         =================================================================== -->
+    <div class="cover-page">
+        <div>
+            <!-- Candidate Details Table -->
+            <table class="candidate-boxes-table">
+                <tr>
+                    <td style="width: 50%;">
+                        <span class="box-label">CANDIDATE NAME</span>
+                        <div style="height: 22px;"></div>
+                    </td>
+                    <td style="width: 25%;">
+                        <span class="box-label">CENTRE NUMBER</span>
+                        <div class="boxes-cells">
+                            <span class="digit-cell"></span>
+                            <span class="digit-cell"></span>
+                            <span class="digit-cell"></span>
+                            <span class="digit-cell"></span>
+                            <span class="digit-cell"></span>
+                        </div>
+                    </td>
+                    <td style="width: 25%;">
+                        <span class="box-label">CANDIDATE NUMBER</span>
+                        <div class="boxes-cells">
+                            <span class="digit-cell"></span>
+                            <span class="digit-cell"></span>
+                            <span class="digit-cell"></span>
+                            <span class="digit-cell"></span>
+                        </div>
+                    </td>
+                </tr>
+            </table>
+
+            <div class="exam-meta-block">
+                <span class="paper-number-large">0549/01</span>
+                <div class="syllabus-title-large">HINDI AS A SECOND LANGUAGE</div>
+                <div class="paper-desc-line">Paper 1 Reading and Writing</div>
+                <div class="paper-desc-line" style="font-style: italic;">For examination from {{ paper.year or 2026 }}</div>
+                <div class="specimen-bold-line">
+                    <span class="duration-right">2 hours</span>
+                    SPECIMEN QUESTION PAPER
+                </div>
+            </div>
+
+            <div class="notice-callout">
+                <strong>You must answer on the question paper.</strong><br>
+                No additional materials are needed.
+            </div>
+
+            <div class="instructions-block">
+                <h3>INSTRUCTIONS</h3>
+                <ul>
+                    <li>Answer <strong>all</strong> questions. / सभी प्रश्नों के उत्तर दीजिए।</li>
+                    <li>Use a black or dark blue pen. / काले या नीले पेन का प्रयोग करें।</li>
+                    <li>Write your name, centre number and candidate number in the boxes at the top of the page.</li>
+                    <li>Write your answer to each question in the space provided. / अपने उत्तर निर्धारित स्थानों में ही लिखें।</li>
+                    <li>Do not use an erasable pen or correction fluid.</li>
+                    <li>Do not write on any bar codes.</li>
+                    <li>Dictionaries are not allowed.</li>
+                </ul>
+            </div>
+
+            <div class="information-block">
+                <h3>INFORMATION</h3>
+                <ul>
+                    <li>The total mark for this paper is <strong>60</strong>. / इस प्रश्न-पत्र के कुल अंक <strong>60</strong> हैं।</li>
+                    <li>The number of marks for each question or part question is shown in brackets [ ].</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="cover-footer">
+            <span>DC (PQ/SW) 0549/01</span>
+            <span>&copy; Cambridge University Press &amp; Assessment {{ paper.year or 2026 }}</span>
+            <span>[Turn over</span>
+        </div>
+    </div>
+
+    <!-- ===================================================================
+         PAGE 2: EXERCISE 1 - PASSAGE (Strict page isolation)
+         =================================================================== -->
+    <div class="page-break">
+        <div class="page-header-running">
+            <span class="page-number">2</span>
+            <span class="cambridge-running-id">0549/01/SP/{{ (paper.year or 2026)|string|replace('20', '') }} &copy; Cambridge University Press &amp; Assessment {{ paper.year or 2026 }}</span>
+        </div>
+
+        {% set ex1 = paper.exercises[0] %}
+        <div class="exercise-title-board">अभ्यास 1</div>
+        <div class="rubric-board">{{ ex1.instruction or "नीचे दिए गए आलेख को पढ़िए और अगले पृष्ठ पर दिए गए प्रश्नों के उत्तर दीजिए।" }}</div>
+
+        {% if ex1.passage_title %}
+        <div class="passage-heading-board">{{ ex1.passage_title }}</div>
+        {% endif %}
+
+        <div class="passage-body-board">
+            {% if ex1.reading_text %}
+                {% for p in ex1.reading_text.split('\n\n') %}
+                    {% if p.strip() %}
+                    <p>{{ p.strip() }}</p>
+                    {% endif %}
+                {% endfor %}
+            {% elif ex1.passage %}
+                {% for p in ex1.passage %}
+                <p>{{ p }}</p>
+                {% endfor %}
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- ===================================================================
+         PAGE 3: EXERCISE 1 - QUESTIONS 1 TO 6 ONLY
+         =================================================================== -->
+    <div class="page-break">
+        <div class="page-header-running">
+            <span class="page-number">3</span>
+            <span class="cambridge-running-id">0549/01/SP/{{ (paper.year or 2026)|string|replace('20', '') }} &copy; Cambridge University Press &amp; Assessment {{ paper.year or 2026 }}</span>
+        </div>
+
+        <div style="margin-bottom: 12px; font-weight: bold; font-family: 'Noto Sans Devanagari', sans-serif;">
+            प्रश्न 1–6: संक्षेप में उत्तर लिखिए:
+        </div>
+
+        {% for q in ex1.questions %}
+        <div class="q-item">
+            <div class="q-text-line">
+                <span class="q-num-bold">{{ q.q_num }}</span>
+                <span>{{ q.question or q.q_text }}</span>
+            </div>
+            {% if q.marks > 1 %}
+            <div class="caie-dotted-line"><span class="dots"></span></div>
+            <div class="caie-dotted-line"><span class="dots"></span></div>
+            <div class="caie-dotted-line"><span class="dots"></span><span class="mark-bracket">[{{ q.marks }}]</span></div>
+            {% else %}
+            <div class="caie-dotted-line"><span class="dots"></span><span class="mark-bracket">[{{ q.marks }}]</span></div>
+            {% endif %}
+        </div>
+        {% endfor %}
+        <div style="text-align: right; font-weight: bold; margin-top: 14px;">[Total: 8]</div>
+    </div>
+
+    <!-- ===================================================================
+         PAGE 4: EXERCISE 2 - PASSAGES (SECTIONS A, B, C, D) ONLY
+         =================================================================== -->
+    <div class="page-break">
+        <div class="page-header-running">
+            <span class="page-number">4</span>
+            <span class="cambridge-running-id">0549/01/SP/{{ (paper.year or 2026)|string|replace('20', '') }} &copy; Cambridge University Press &amp; Assessment {{ paper.year or 2026 }}</span>
+        </div>
+
+        {% set ex2 = paper.exercises[1] %}
+        <div class="exercise-title-board">अभ्यास 2</div>
+        <div class="rubric-board">{{ ex2.instruction or "नीचे दिए गए आलेख (A–D) को पढ़िए और अगले पृष्ठ पर दिए गए प्रश्नों के उत्तर लिखिए।" }}</div>
+
+        {% for sec in ex2.sections %}
+        <div class="sec-block-board">
+            <div class="sec-author-line"><strong>{{ sec.label or sec.id }}</strong> {{ sec.author }}</div>
+            <p class="passage-body-board" style="margin-bottom: 10px; text-indent: 0;">{{ sec.text }}</p>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- ===================================================================
+         PAGE 5: EXERCISE 2 - QUESTIONS 7(a) TO 7(i) ONLY
+         =================================================================== -->
+    <div class="page-break">
+        <div class="page-header-running">
+            <span class="page-number">5</span>
+            <span class="cambridge-running-id">0549/01/SP/{{ (paper.year or 2026)|string|replace('20', '') }} &copy; Cambridge University Press &amp; Assessment {{ paper.year or 2026 }}</span>
+        </div>
+
+        <div class="rubric-board" style="font-weight: bold; margin-bottom: 16px;">
+            प्रश्न 7: प्रत्येक कथन के लिए सही व्यक्ति (A, B, C या D) चुनकर लिखिए:
+        </div>
+
+        {% for q in ex2.questions %}
+        <div class="q-item" style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 14px;">
+            <div class="q-text-line" style="flex: 1; margin-bottom: 0;">
+                <span class="q-num-bold">7({{ q.id.replace('7', '').replace('(', '').replace(')', '') }})</span>
+                <span>{{ q.statement }}</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px;">
+                <span style="font-size: 10pt; font-family: serif;">........</span>
+                <span class="mark-bracket">[1]</span>
+            </div>
+        </div>
+        {% endfor %}
+        <div style="text-align: right; font-weight: bold; margin-top: 14px;">[Total: 9]</div>
+    </div>
+
+    <!-- ===================================================================
+         PAGE 6: EXERCISE 3 - PASSAGE ONLY
+         =================================================================== -->
+    <div class="page-break">
+        <div class="page-header-running">
+            <span class="page-number">6</span>
+            <span class="cambridge-running-id">0549/01/SP/{{ (paper.year or 2026)|string|replace('20', '') }} &copy; Cambridge University Press &amp; Assessment {{ paper.year or 2026 }}</span>
+        </div>
+
+        {% set ex3 = paper.exercises[2] %}
+        <div class="exercise-title-board">अभ्यास 3</div>
+        <div class="rubric-board">{{ ex3.instruction or "दिए गए आलेख को पढ़िए और अगले पृष्ठ पर दिए गए शीर्षकों पर संक्षिप्त नोट लिखिए।" }}</div>
+
+        {% if ex3.passage_title %}
+        <div class="passage-heading-board">{{ ex3.passage_title }}</div>
+        {% endif %}
+
+        <div class="passage-body-board">
+            {% if ex3.reading_text %}
+                {% for p in ex3.reading_text.split('\n\n') %}
+                    {% if p.strip() %}
+                    <p>{{ p.strip() }}</p>
+                    {% endif %}
+                {% endfor %}
+            {% elif ex3.passage %}
+                {% for p in ex3.passage %}
+                <p>{{ p }}</p>
+                {% endfor %}
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- ===================================================================
+         PAGE 7: EXERCISE 3 - NOTE-MAKING QUESTIONS (8 & 9) ONLY
+         =================================================================== -->
+    <div class="page-break">
+        <div class="page-header-running">
+            <span class="page-number">7</span>
+            <span class="cambridge-running-id">0549/01/SP/{{ (paper.year or 2026)|string|replace('20', '') }} &copy; Cambridge University Press &amp; Assessment {{ paper.year or 2026 }}</span>
+        </div>
+
+        <div class="rubric-board" style="margin-bottom: 14px;">
+            प्रत्येक शीर्षक के अंतर्गत संक्षिप्त नोट बनाइए:
+        </div>
+
+        {% for h in ex3.headings %}
+        <div class="note-heading-title">{{ loop.index + 7 }} {{ h.heading or h.title }}:</div>
+        {% if h.example %}
+        <div class="note-example-line">उदाहरण : {{ h.example }}</div>
+        {% endif %}
+
+        {% set n_lines = h.allocated_marks or h.marks or 3 %}
+        {% for i in range(n_lines) %}
+        <div class="note-dot-line">
+            <span class="bullet-point-char">&bull;</span>
+            <span class="dots" style="height: 22px;"></span>
+            <span class="mark-bracket">[1]</span>
+        </div>
+        {% endfor %}
+        <div style="height: 12px;"></div>
+        {% endfor %}
+        <div style="text-align: right; font-weight: bold; margin-top: 14px;">[Total: 7]</div>
+    </div>
+
+    <!-- ===================================================================
+         PAGE 8: EXERCISE 4 - READING PASSAGE ONLY
+         =================================================================== -->
+    <div class="page-break">
+        <div class="page-header-running">
+            <span class="page-number">8</span>
+            <span class="cambridge-running-id">0549/01/SP/{{ (paper.year or 2026)|string|replace('20', '') }} &copy; Cambridge University Press &amp; Assessment {{ paper.year or 2026 }}</span>
+        </div>
+
+        {% set ex4 = paper.exercises[3] %}
+        <div class="exercise-title-board">अभ्यास 4</div>
+        <div class="rubric-board">{{ ex4.instruction or "दिए गए ब्लॉग को पढ़िए और अगले पृष्ठ पर दिए गए प्रश्नों के सही उत्तर (A, B या C) चुनिए।" }}</div>
+
+        {% if ex4.passage_title %}
+        <div class="passage-heading-board">{{ ex4.passage_title }}</div>
+        {% endif %}
+
+        <div class="passage-body-board">
+            {% if ex4.reading_text %}
+                {% for p in ex4.reading_text.split('\n\n') %}
+                    {% if p.strip() %}
+                    <p>{{ p.strip() }}</p>
+                    {% endif %}
+                {% endfor %}
+            {% elif ex4.passage %}
+                {% for p in ex4.passage %}
+                <p>{{ p }}</p>
+                {% endfor %}
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- ===================================================================
+         PAGE 9: EXERCISE 4 - MCQS (QUESTIONS 10 TO 15) ONLY
+         =================================================================== -->
+    <div class="page-break">
+        <div class="page-header-running">
+            <span class="page-number">9</span>
+            <span class="cambridge-running-id">0549/01/SP/{{ (paper.year or 2026)|string|replace('20', '') }} &copy; Cambridge University Press &amp; Assessment {{ paper.year or 2026 }}</span>
+        </div>
+
+        {% for q in ex4.questions %}
+        <div class="q-item" style="margin-bottom: 14px;">
+            <div class="q-text-line">
+                <span class="q-num-bold">{{ q.q_num }}</span>
+                <span>{{ q.question or q.q_text }}</span>
+            </div>
+            {% for opt in q.options %}
+            <div class="mcq-option-line">
+                <span class="mcq-letter">{{ opt.key }}</span>
+                <span style="flex: 1;">{{ opt.text }}</span>
+                <span class="mcq-box"></span>
+            </div>
+            {% endfor %}
+            <div style="text-align: right; margin-top: 2px;">
+                <span class="mark-bracket">[1]</span>
+            </div>
+        </div>
+        {% endfor %}
+        <div style="text-align: right; font-weight: bold; margin-top: 14px;">[Total: 6]</div>
+    </div>
+
+    <!-- ===================================================================
+         PAGE 10 & 11: EXERCISE 5 - INFORMAL EMAIL ONLY
+         =================================================================== -->
+    <div class="page-break">
+        <div class="page-header-running">
+            <span class="page-number">10</span>
+            <span class="cambridge-running-id">0549/01/SP/{{ (paper.year or 2026)|string|replace('20', '') }} &copy; Cambridge University Press &amp; Assessment {{ paper.year or 2026 }}</span>
+        </div>
+
+        {% set ex5 = paper.exercises[4] %}
+        <div class="exercise-title-board">अभ्यास 5</div>
+        <div class="q-text-line" style="margin-bottom: 10px;">
+            <span class="q-num-bold">16</span>
+            <span>{{ ex5.prompt }}</span>
+        </div>
+
+        <div class="rubric-board" style="margin-left: 20px;">
+            आपके ईमेल में निम्नलिखित बातें सम्मिलित होनी चाहिए:
+            <ul style="margin-left: 22px; margin-top: 4px;">
+                {% for pt in ex5.bullet_prompts or ex5.bullet_points %}
+                <li>&bull; {{ pt }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="rubric-board" style="margin-top: 8px;">
+            ईमेल लगभग <strong>{{ ex5.word_limit or "120–160 शब्दों" }}</strong> में लिखिए।<br>
+            आपको अंतर्वस्तु (Content) के लिए अधिकतम <strong>6 अंक</strong> और भाषा (Language) के लिए अधिकतम <strong>9 अंक</strong> दिए जाएँगे।
+        </div>
+
+        <div class="essay-lined-block">
+            {% for _ in range(13) %}
+            <div class="essay-single-line"></div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="page-break">
+        <div class="page-header-running">
+            <span class="page-number">11</span>
+            <span class="cambridge-running-id">0549/01/SP/{{ (paper.year or 2026)|string|replace('20', '') }} &copy; Cambridge University Press &amp; Assessment {{ paper.year or 2026 }}</span>
+        </div>
+
+        <div class="essay-lined-block">
+            {% for _ in range(22) %}
+            <div class="essay-single-line"></div>
+            {% endfor %}
+        </div>
+        <div style="text-align: right; margin-top: 8px; font-weight: bold;">[Total: 15]</div>
+    </div>
+
+    <!-- ===================================================================
+         PAGE 12 & 13: EXERCISE 6 - FORMAL / DISCURSIVE REPORT ONLY
+         =================================================================== -->
+    <div class="page-break">
+        <div class="page-header-running">
+            <span class="page-number">12</span>
+            <span class="cambridge-running-id">0549/01/SP/{{ (paper.year or 2026)|string|replace('20', '') }} &copy; Cambridge University Press &amp; Assessment {{ paper.year or 2026 }}</span>
+        </div>
+
+        {% set ex6 = paper.exercises[5] %}
+        <div class="exercise-title-board">अभ्यास 6</div>
+        <div class="q-text-line" style="margin-bottom: 10px;">
+            <span class="q-num-bold">17</span>
+            <span>{{ ex6.prompt }}</span>
+        </div>
+
+        <div class="rubric-board">नीचे आपके सहपाठियों की कुछ टिप्पणियाँ हैं:</div>
+
+        <div class="speech-quote-grid">
+            {% for q in ex6.speech_bubbles %}
+            <div class="speech-quote-box">&ldquo;{{ q }}&rdquo;</div>
+            {% endfor %}
+        </div>
+
+        {% if ex6.guidance %}
+        <div class="rubric-board" style="font-style: italic; margin-top: 6px;">{{ ex6.guidance }}</div>
+        {% endif %}
+
+        <div class="rubric-board">
+            लगभग <strong>{{ ex6.word_limit or "120–160 शब्दों" }}</strong> में लिखिए।<br>
+            आपको अंतर्वस्तु (Content) के लिए अधिकतम <strong>6 अंक</strong> और भाषा (Language) के लिए अधिकतम <strong>9 अंक</strong> दिए जाएँगे।
+        </div>
+
+        <div class="essay-lined-block">
+            {% for _ in range(11) %}
+            <div class="essay-single-line"></div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="page-break">
+        <div class="page-header-running">
+            <span class="page-number">13</span>
+            <span class="cambridge-running-id">0549/01/SP/{{ (paper.year or 2026)|string|replace('20', '') }} &copy; Cambridge University Press &amp; Assessment {{ paper.year or 2026 }}</span>
+        </div>
+
+        <div class="essay-lined-block">
+            {% for _ in range(22) %}
+            <div class="essay-single-line"></div>
+            {% endfor %}
+        </div>
+        <div style="text-align: right; margin-top: 8px; font-weight: bold;">[Total: 15]</div>
+    </div>
+
+    <!-- ===================================================================
+         PAGE 14: BLANK PAGE WITH CAIE REPRODUCTION NOTICE ONLY
+         =================================================================== -->
+    <div class="page-break" style="min-height: 250mm; display: flex; flex-direction: column; justify-content: space-between;">
+        <div class="page-header-running">
+            <span class="page-number">14</span>
+            <span class="cambridge-running-id">0549/01/SP/{{ (paper.year or 2026)|string|replace('20', '') }} &copy; Cambridge University Press &amp; Assessment {{ paper.year or 2026 }}</span>
+        </div>
+
+        <div style="text-align: center; font-size: 14pt; font-weight: bold; letter-spacing: 2px; color: #444;">
+            BLANK PAGE
+        </div>
+
+        <div style="font-size: 7.5pt; line-height: 1.35; color: #333; border-top: 1px solid #ccc; padding-top: 8px;">
+            Permission to reproduce items where third-party owned material protected by copyright is included has been sought and cleared where possible. Every reasonable effort has been made by the publisher (Cambridge University Press &amp; Assessment) to trace copyright holders, but if any items requiring clearance have unwittingly been included, the publisher will be pleased to make amends at the earliest possible opportunity.<br><br>
+            Cambridge International Education is the name of our awarding body and a part of Cambridge University Press &amp; Assessment which is a department of the University of Cambridge.
+        </div>
+    </div>
+
+</body>
+</html>

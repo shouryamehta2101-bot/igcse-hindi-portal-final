@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ paper.title }} - Cambridge IGCSE 0549/01</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Google Material Symbols Outlined -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <link rel="stylesheet" href="/static/css/styles.css?v=20261226d">
+</head>
+<body class="paper-view-body">
+
+    <!-- Top Sticky Mode Switcher & Quick Actions -->
+    <div class="view-switcher-sticky-bar no-print">
+        <div class="container view-switcher-content">
+            <div class="mode-tab-group">
+                <a href="/paper/{{ paper.id }}?mode=interactive" class="mode-tab-btn {% if mode == 'interactive' %}active{% endif %}">
+                    <span class="material-symbols-outlined tab-icon">laptop_chromebook</span>Interactive Digital Mode
+                </a>
+                <a href="/paper/{{ paper.id }}?mode=print_qp" class="mode-tab-btn {% if mode == 'print_qp' %}active{% endif %}">
+                    <span class="material-symbols-outlined tab-icon">description</span>Question Paper
+                </a>
+                <a href="/paper/{{ paper.id }}?mode=print_ms" class="mode-tab-btn {% if mode == 'print_ms' %}active{% endif %}">
+                    <span class="material-symbols-outlined tab-icon">fact_check</span>Mark Scheme
+                </a>
+            </div>
+
+            <div class="quick-action-group">
+                <button onclick="openUploadModal('ex5')" class="btn btn-camera btn-xs" title="Upload photo of handwritten answer">
+                    <span class="material-symbols-outlined btn-icon">photo_camera</span>Attach Answer Photo
+                </button>
+                <button onclick="downloadPaperPDF('{{ paper.id }}', this)" class="btn btn-download btn-xs" title="Download the full question paper in official Cambridge board examination booklet format">
+                    <span class="material-symbols-outlined btn-icon">download</span>Download Question Paper (PDF)
+                </button>
+                <a href="/paper/{{ paper.id }}/official_booklet" class="btn btn-outline btn-xs" title="Preview the official board booklet layout before printing or saving">
+                    <span class="material-symbols-outlined btn-icon">visibility</span>Preview Board Booklet
+                </a>
+                <button onclick="window.print()" class="btn btn-outline btn-xs">
+                    <span class="material-symbols-outlined btn-icon">print</span>Print
+                </button>
+                <a href="/" class="btn btn-outline btn-xs">
+                    <span class="material-symbols-outlined btn-icon">arrow_back</span>Dashboard
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="container paper-wrapper">
+
+        <!-- ==========================================================
+             MODE: QUESTION PAPER (Interactive or Print)
+             ========================================================== -->
+        {% if mode != 'print_ms' %}
+
+        <!-- Cambridge Assessment International Education Booklet Cover Header -->
+        <div class="cambridge-exam-banner">
+            <div class="exam-header-top">
+                <div class="board-brand">
+                    <div class="board-badge">Cambridge Assessment International Education</div>
+                    <div class="sub-board">Cambridge IGCSE&#8482;</div>
+                    <div class="subject-title">HINDI AS A SECOND LANGUAGE</div>
+                </div>
+                <div class="paper-meta-box">
+                    <div class="meta-code">0549/01</div>
+                    <div class="meta-duration">Paper 1: Reading and Writing</div>
+                    <div class="meta-duration"><strong>2 Hours</strong></div>
+                    <div class="meta-year">For examination from {{ paper.year }}</div>
+                </div>
+            </div>
+
+            <!-- Candidate Details Input Boxes -->
+            <div class="student-id-boxes no-print">
+                <div class="id-field">
+                    <label>CANDIDATE NAME:</label>
+                    <input type="text" class="cambridge-input" placeholder="SURNAME, FIRST NAME" style="width: 260px;">
+                </div>
+                <div class="id-field">
+                    <label>CENTRE NUMBER:</label>
+                    <input type="text" class="cambridge-input" placeholder="e.g. IN045" style="width: 100px;">
+                </div>
+                <div class="id-field">
+                    <label>CANDIDATE NUMBER:</label>
+                    <input type="text" class="cambridge-input" placeholder="0001" style="width: 80px;">
+                </div>
+            </div>
+
+            <!-- Official Cambridge Exam Instructions -->
+            <div class="instructions-box">
+                <h4>INSTRUCTIONS / निर्देश:</h4>
+                <ul>
+                    <li>Answer <strong>all</strong> questions. / सभी प्रश्नों के उत्तर दीजिए।</li>
+                    <li>Use a black or dark blue pen. / काले या नीले पेन का प्रयोग करें।</li>
+                    <li>Write your name, Centre number and candidate number in the boxes above.</li>
+                    <li>Write your answers in the spaces provided on this question paper. / अपने उत्तर निर्धारित स्थानों में ही लिखें।</li>
+                    <li>Dotted lines indicate where written responses must be entered.</li>
+                </ul>
+                <div class="marks-summary-line">
+                    The total mark for this paper is <strong>60</strong>. / इस प्रश्न-पत्र के कुल अंक <strong>60</strong> हैं।
+                </div>
+            </div>
+        </div>
+
+        <form id="interactive-exam-form">
+
+            <!-- ========================================================
+                 EXERCISE 1 (अभ्यास 1) - Short Written Answers [8 Marks]
+                 ======================================================== -->
+            {% set ex1 = paper.exercises[0] %}
+            <div class="exercise-block" id="ex1-block">
+                <div class="exercise-header">
+                    <h3>{{ ex1.title or ex1.exercise_title or "अभ्यास 1: गद्यांश बोध" }}</h3>
+                    <span class="marks-badge">[{{ ex1.total_marks or ex1.marks or 8 }} Marks]</span>
+                </div>
+
+                <div class="rubric-instruction">
+                    {{ ex1.instruction or ex1.rubric or "दिए गए गद्यांश को ध्यानपूर्वक पढ़िए और नीचे दिए गए प्रश्नों के संक्षिप्त उत्तर लिखिए।" }}
+                </div>
+
+                <!-- Passage Box -->
+                <div class="reading-passage-box">
+                    {% if ex1.passage_title %}
+                    <h4 class="passage-title">{{ ex1.passage_title }}</h4>
+                    {% endif %}
+                    <div class="passage-text">
+                        {% if ex1.reading_text %}
+                            {% for paragraph in ex1.reading_text.split('\n\n') %}
+                                {% if paragraph.strip() %}
+                                <p>{{ paragraph.strip() }}</p>
+                                {% endif %}
+                            {% endfor %}
+                        {% elif ex1.passage %}
+                            {% for p in ex1.passage %}
+                            <p>{{ p }}</p>
+                            {% endfor %}
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Questions List -->
+                <div class="questions-list">
+                    {% for q in ex1.questions %}
+                    <div class="question-row">
+                        <div class="q-label">
+                            <strong>{{ q.q_num }}.</strong> {{ q.question or q.q_text }}
+                        </div>
+                        <div class="q-input-area">
+                            {% if q.marks > 1 %}
+                            <textarea name="ex1_q{{ q.q_num }}" class="cambridge-textarea" rows="3" placeholder="अपने उत्तर यहाँ निर्धारित स्थान में लिखें..."></textarea>
+                            {% else %}
+                            <input type="text" name="ex1_q{{ q.q_num }}" class="cambridge-input-line" placeholder="उत्तर यहाँ लिखें...">
+                            {% endif %}
+                            <span class="q-marks">[{{ q.marks }}]</span>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- ========================================================
+                 EXERCISE 2 (अभ्यास 2) - Unified Multiple Matching [9 Marks]
+                 Continuous single reading text divided by sections A, B, C, D
+                 ======================================================== -->
+            {% set ex2 = paper.exercises[1] %}
+            <div class="exercise-block" id="ex2-block">
+                <div class="exercise-header">
+                    <h3>{{ ex2.title or ex2.exercise_title or "अभ्यास 2: बहु-सुमेलन (Multiple Matching)" }}</h3>
+                    <span class="marks-badge">[{{ ex2.total_marks or ex2.marks or 9 }} Marks]</span>
+                </div>
+
+                <div class="rubric-instruction">
+                    {{ ex2.instruction or ex2.rubric or "नीचे दिए गए आलेख (A–D) को पढ़िए और प्रश्न 7(a)–(i) के उत्तर दीजिए। प्रत्येक कथन के लिए सही व्यक्ति/अंश A, B, C या D चुनिए।" }}
+                </div>
+
+                <!-- Unified Single Article with Continuous Sections A, B, C, D -->
+                <div class="matching-continuous-article">
+                    {% for sec in ex2.sections %}
+                    <div class="matching-unified-section">
+                        <div class="section-label-header">
+                            <span class="section-pill">{{ sec.label or sec.id }}</span>
+                            <span class="section-author-name">{{ sec.author }}</span>
+                        </div>
+                        <p class="section-body-text">{{ sec.text }}</p>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <!-- Multiple Matching Statements Table/Form -->
+                <div class="matching-questions-box" style="margin-top: 24px;">
+                    <h4 style="margin-bottom: 14px; font-size: 15.5px; color: var(--crimson-dark); font-weight: 800;">
+                        प्रश्‍न 7: निम्नलिखित कथनों के लिए सही व्यक्ति (A, B, C या D) चुनिए:
+                    </h4>
+                    {% for q in ex2.questions %}
+                    <div class="matching-row">
+                        <div class="stmt-text">
+                            <strong>7({{ q.id.replace('7', '').replace('(', '').replace(')', '') }}).</strong> {{ q.statement }}
+                        </div>
+                        <div class="stmt-choice">
+                            <select name="ex2_{{ q.id }}" class="matching-select">
+                                <option value="">Select (A/B/C/D)</option>
+                                {% for sec in ex2.sections %}
+                                <option value="{{ sec.label or sec.id }}">
+                                    {{ sec.label or sec.id }} &mdash; {{ sec.author }}
+                                </option>
+                                {% endfor %}
+                            </select>
+                            <span class="q-marks">[1]</span>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- ========================================================
+                 EXERCISE 3 (अभ्यास 3) - Note-Making [7 Marks]
+                 ======================================================== -->
+            {% set ex3 = paper.exercises[2] %}
+            <div class="exercise-block" id="ex3-block">
+                <div class="exercise-header">
+                    <h3>{{ ex3.title or ex3.exercise_title or "अभ्यास 3: नोट-लेखन (Note-Making)" }}</h3>
+                    <span class="marks-badge">[{{ ex3.total_marks or ex3.marks or 7 }} Marks]</span>
+                </div>
+
+                <div class="rubric-instruction">
+                    {{ ex3.instruction or ex3.rubric or "दिए गए आलेख को ध्यानपूर्वक पढ़िए और नीचे दिए गए दो शीर्षकों के अंतर्गत संक्षिप्त नोट बनाइए।" }}
+                </div>
+
+                <!-- Passage Box -->
+                <div class="reading-passage-box">
+                    {% if ex3.passage_title %}
+                    <h4 class="passage-title">{{ ex3.passage_title }}</h4>
+                    {% endif %}
+                    <div class="passage-text">
+                        {% if ex3.reading_text %}
+                            {% for paragraph in ex3.reading_text.split('\n\n') %}
+                                {% if paragraph.strip() %}
+                                <p>{{ paragraph.strip() }}</p>
+                                {% endif %}
+                            {% endfor %}
+                        {% elif ex3.passage %}
+                            {% for p in ex3.passage %}
+                            <p>{{ p }}</p>
+                            {% endfor %}
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Headings and Lines -->
+                <div class="note-making-form">
+                    {% for h in ex3.headings %}
+                    <div class="heading-note-group">
+                        <h4>{{ h.heading or h.title }}</h4>
+                        {% if h.example %}
+                        <div class="example-box">
+                            <em>उदाहरण / Example:</em> {{ h.example }}
+                        </div>
+                        {% endif %}
+                        <div class="note-lines">
+                            {% set num_lines = h.allocated_marks or h.marks or 3 %}
+                            {% for i in range(num_lines) %}
+                            <div class="note-bullet-line">
+                                <span class="bullet-dot">&bull;</span>
+                                <input type="text" name="ex3_h{{ loop.index }}_{{ i }}" class="cambridge-input-line" placeholder="मुख्य बिंदु लिखिए...">
+                                <span class="q-marks">[1]</span>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- ========================================================
+                 EXERCISE 4 (अभ्यास 4) - 3-Option MCQs [6 Marks]
+                 ======================================================== -->
+            {% set ex4 = paper.exercises[3] %}
+            <div class="exercise-block" id="ex4-block">
+                <div class="exercise-header">
+                    <h3>{{ ex4.title or ex4.exercise_title or "अभ्यास 4: बहुविकल्पीय प्रश्न (Multiple Choice Questions)" }}</h3>
+                    <span class="marks-badge">[{{ ex4.total_marks or ex4.marks or 6 }} Marks]</span>
+                </div>
+
+                <div class="rubric-instruction">
+                    {{ ex4.instruction or ex4.rubric or "दिए गए ब्लॉग / आलेख को पढ़िए और नीचे दिए गए प्रश्नों 10–15 के लिए सही उत्तर (A, B या C) चुनिए।" }}
+                </div>
+
+                <!-- Passage Box -->
+                <div class="reading-passage-box">
+                    {% if ex4.passage_title %}
+                    <h4 class="passage-title">{{ ex4.passage_title }}</h4>
+                    {% endif %}
+                    <div class="passage-text">
+                        {% if ex4.reading_text %}
+                            {% for paragraph in ex4.reading_text.split('\n\n') %}
+                                {% if paragraph.strip() %}
+                                <p>{{ paragraph.strip() }}</p>
+                                {% endif %}
+                            {% endfor %}
+                        {% elif ex4.passage %}
+                            {% for p in ex4.passage %}
+                            <p>{{ p }}</p>
+                            {% endfor %}
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- MCQs Grid -->
+                <div class="mcq-questions-grid">
+                    {% for q in ex4.questions %}
+                    <div class="mcq-card">
+                        <div class="mcq-q-text">
+                            <span><strong>{{ q.q_num }}.</strong> {{ q.question or q.q_text }}</span>
+                            <span class="q-marks">[1]</span>
+                        </div>
+                        <div class="mcq-options">
+                            {% for opt in q.options %}
+                            <label class="mcq-option-label">
+                                <input type="radio" name="ex4_q{{ q.q_num }}" value="{{ opt.key }}">
+                                <span class="opt-key">{{ opt.key }}.</span>
+                                <span class="opt-text">{{ opt.text }}</span>
+                            </label>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- ========================================================
+                 EXERCISE 5 (अभ्यास 5) - Informal Email Writing [15 Marks]
+                 ======================================================== -->
+            {% set ex5 = paper.exercises[4] %}
+            <div class="exercise-block" id="ex5-block">
+                <div class="exercise-header">
+                    <h3>{{ ex5.title or ex5.exercise_title or "अभ्यास 5: अनौपचारिक लेखन" }}</h3>
+                    <span class="marks-badge">[{{ ex5.total_marks or ex5.marks or 15 }} Marks]</span>
+                </div>
+
+                <div class="writing-prompt-card">
+                    <div class="prompt-text">
+                        <strong>16.</strong> {{ ex5.prompt }}
+                    </div>
+                    
+                    <ul class="prompt-bullets">
+                        {% for pt in ex5.bullet_prompts or ex5.bullet_points %}
+                        <li>&bull; {{ pt }}</li>
+                        {% endfor %}
+                    </ul>
+
+                    <div class="writing-meta-note">
+                        <span>लगभग <strong>{{ ex5.word_limit or "120–160 शब्द" }}</strong> में लिखिए।</span>
+                        <span>अंतर्वस्तु (Content): <strong>6 अंक</strong> | भाषा (Language): <strong>9 अंक</strong></span>
+                    </div>
+                </div>
+
+                <div class="lined-response-area">
+                    <textarea name="ex5_response" class="cambridge-lined-area" rows="12" placeholder="यहाँ अपना अनौपचारिक पत्र / ईमेल लिखिए..." oninput="updateWordCount(this, 'ex5-wc')"></textarea>
+                    <div class="wc-indicator">
+                        Word Count: <span id="ex5-wc">0</span> / {{ ex5.word_limit or "120–160 शब्द" }}
+                        <button type="button" onclick="openUploadModal('ex5')" class="btn btn-camera btn-xs no-print" style="margin-left: 14px;">
+                            <span class="material-symbols-outlined btn-icon">photo_camera</span>Attach Photo of Handwritten Answer
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================================
+                 EXERCISE 6 (अभ्यास 6) - Discursive / Formal Writing [15 Marks]
+                 ======================================================== -->
+            {% set ex6 = paper.exercises[5] %}
+            <div class="exercise-block" id="ex6-block">
+                <div class="exercise-header">
+                    <h3>{{ ex6.title or ex6.exercise_title or "अभ्यास 6: औपचारिक / विमर्शात्मक लेखन" }}</h3>
+                    <span class="marks-badge">[{{ ex6.total_marks or ex6.marks or 15 }} Marks]</span>
+                </div>
+
+                <div class="writing-prompt-card">
+                    <div class="prompt-text">
+                        <strong>17.</strong> {{ ex6.prompt }}
+                    </div>
+
+                    <div class="speech-bubbles-grid">
+                        {% for quote in ex6.speech_bubbles %}
+                        <div class="speech-bubble">
+                            <div class="quote-icon">
+                                <span class="material-symbols-outlined">format_quote</span>
+                            </div>
+                            <div class="quote-text">&ldquo;{{ quote }}&rdquo;</div>
+                        </div>
+                        {% endfor %}
+                    </div>
+
+                    {% if ex6.guidance %}
+                    <div class="guidance-box">
+                        {{ ex6.guidance }}
+                    </div>
+                    {% endif %}
+
+                    <div class="writing-meta-note">
+                        <span>लगभग <strong>{{ ex6.word_limit or "120–160 शब्द" }}</strong> में लिखिए।</span>
+                        <span>अंतर्वस्तु (Content): <strong>6 अंक</strong> | भाषा (Language): <strong>9 अंक</strong></span>
+                    </div>
+                </div>
+
+                <div class="lined-response-area">
+                    <textarea name="ex6_response" class="cambridge-lined-area" rows="14" placeholder="यहाँ अपना आलेख / समीक्षा / रिपोर्ट लिखिए..." oninput="updateWordCount(this, 'ex6-wc')"></textarea>
+                    <div class="wc-indicator">
+                        Word Count: <span id="ex6-wc">0</span> / {{ ex6.word_limit or "120–160 शब्द" }}
+                        <button type="button" onclick="openUploadModal('ex6')" class="btn btn-camera btn-xs no-print" style="margin-left: 14px;">
+                            <span class="material-symbols-outlined btn-icon">photo_camera</span>Attach Photo of Handwritten Answer
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Floating Evaluation Bar (Interactive Mode Only) -->
+            {% if mode == 'interactive' %}
+            <div class="submit-evaluation-bar no-print">
+                <div class="eval-info">
+                    <strong>Ready to evaluate?</strong> Auto-scores multiple matching (Ex 2) and MCQs (Ex 4). Provides Devanagari rubrics for written answers.
+                </div>
+                <div class="eval-actions">
+                    <button type="button" onclick="openUploadModal('ex5')" class="btn btn-camera btn-sm">
+                        <span class="material-symbols-outlined btn-icon">photo_camera</span>Upload Answer Photos
+                    </button>
+                    <button type="button" onclick="submitExam('{{ paper.id }}')" class="btn btn-primary btn-md">
+                        <span class="material-symbols-outlined btn-icon">check_circle</span>Submit &amp; Check Score
+                    </button>
+                </div>
+            </div>
+            {% endif %}
+
+        </form>
+
+        <!-- Evaluation Results Modal -->
+        <div id="results-modal" class="results-modal hidden no-print">
+            <div class="results-content">
+                <div class="results-header">
+                    <h3>
+                        <span class="material-symbols-outlined" style="vertical-align: middle; margin-right: 6px;">analytics</span>
+                        Mock Exam Auto-Evaluation Results
+                    </h3>
+                    <button class="close-btn" onclick="closeResultsModal()">
+                        <span class="material-symbols-outlined">close</span>
+                    </button>
+                </div>
+                <div id="score-banner" class="score-banner"></div>
+                <div id="score-details"></div>
+                <div class="results-actions">
+                    <a href="/paper/{{ paper.id }}?mode=print_ms" class="btn btn-secondary btn-sm" target="_blank">
+                        <span class="material-symbols-outlined btn-icon">fact_check</span>Open Full Mark Scheme
+                    </a>
+                    <button class="btn btn-outline btn-sm" onclick="closeResultsModal()">Close</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Handwritten Answer Upload Modal -->
+        <div id="upload-modal" class="upload-modal hidden no-print">
+            <div class="upload-modal-box">
+                <div class="upload-modal-header">
+                    <h3 style="font-size: 17px; color: var(--crimson-dark); display: flex; align-items: center; gap: 6px;">
+                        <span class="material-symbols-outlined" style="color: var(--crimson);">photo_camera</span>
+                        Attach Picture of Handwritten Answer
+                    </h3>
+                    <button class="close-btn" onclick="closeUploadModal()">
+                        <span class="material-symbols-outlined">close</span>
+                    </button>
+                </div>
+                <form id="upload-image-form" onsubmit="handleImageUpload(event, '{{ paper.id }}')">
+                    <div class="form-group-clean">
+                        <label for="upload-exercise-select">Select Question / Exercise Section:</label>
+                        <select name="exercise_id" id="upload-exercise-select" class="form-input-clean">
+                            <option value="ex1">Exercise 1: Short Answer Questions (अभ्यास 1)</option>
+                            <option value="ex3">Exercise 3: Note-Making (अभ्यास 3)</option>
+                            <option value="ex5" selected>Exercise 5: Informal Email / Letter (अभ्यास 5)</option>
+                            <option value="ex6">Exercise 6: Formal Report / Article / Review (अभ्यास 6)</option>
+                            <option value="full_script">Full Written Exam Booklet (सम्पूर्ण उत्तर-पुस्तिका)</option>
+                        </select>
+                    </div>
+
+                    <div class="dropzone-area" onclick="document.getElementById('file-input').click()">
+                        <div class="dropzone-icon">
+                            <span class="material-symbols-outlined" style="font-size: 40px; color: var(--crimson);">cloud_upload</span>
+                        </div>
+                        <div class="dropzone-title">Click to browse or take photo</div>
+                        <div class="dropzone-sub">Accepts JPG, PNG, WEBP, or HEIC (Up to 15MB)</div>
+                        <input type="file" id="file-input" name="answer_photo" accept="image/*" class="hidden" onchange="previewSelectedImage(this)">
+                    </div>
+
+                    <div id="image-preview-wrap" class="image-preview-wrap hidden">
+                        <img id="image-preview-elem" src="" alt="Selected Preview">
+                        <div id="image-filename" style="font-size: 12px; color: var(--charcoal-600); margin-top: 4px;"></div>
+                    </div>
+
+                    <div class="form-group-clean">
+                        <label for="upload-notes">Candidate Notes / Exercise Reference (Optional):</label>
+                        <input type="text" name="notes" id="upload-notes" class="form-input-clean" placeholder="e.g. Page 1 of 2 - Ex 5 Rough &amp; Final Draft">
+                    </div>
+
+                    <div class="upload-actions">
+                        <button type="button" class="btn btn-outline btn-sm" onclick="closeUploadModal()">Cancel</button>
+                        <button type="submit" id="upload-submit-btn" class="btn btn-primary btn-sm">Upload &amp; Attach to Script</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Attached Handwritten Photos Section -->
+        <div id="attached-student-work-section" class="attached-work-section hidden">
+            <h4 style="color: var(--crimson-dark); font-size: 17px; border-bottom: 2px solid var(--crimson); padding-bottom: 6px; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+                <span class="material-symbols-outlined" style="color: var(--crimson);">collections</span>
+                Attached Candidate Script Photos (परीक्षार्थी की हस्तलिखित प्रतियां)
+            </h4>
+            <div id="uploaded-images-grid" class="uploaded-images-grid"></div>
+        </div>
+
+        {% else %}
+
+        <!-- ==========================================================
+             MODE: MARK SCHEME (Cambridge Marking Guidelines & Keys)
+             ========================================================== -->
+        <div class="markscheme-container">
+            <div class="ms-header">
+                <div style="font-size: 13px; font-weight: 800; color: var(--crimson); letter-spacing: 0.5px;">
+                    CAMBRIDGE ASSESSMENT INTERNATIONAL EDUCATION &bull; MARK SCHEME
+                </div>
+                <h2>{{ paper.title }} &mdash; 0549/01 Mark Scheme</h2>
+                <div style="font-size: 14px; color: var(--charcoal-600);">
+                    Syllabus 0549 &bull; Paper 1 (Reading &amp; Writing) &bull; Maximum Raw Mark: <strong>60</strong>
+                </div>
+            </div>
+
+            <!-- Cambridge Assessment Generic Marking Criteria Tables for Extended Writing -->
+            <div class="generic-criteria-card">
+                <h3>Cambridge Assessment Extended Writing Assessment Criteria (Exercises 5 &amp; 6)</h3>
+                <p style="font-size: 13.5px; color: var(--charcoal-700);">
+                    Exercises 5 &amp; 6 are each awarded a maximum of 15 marks: <strong>6 marks for Content (Table A)</strong> and <strong>9 marks for Language (Table B)</strong>.
+                </p>
+
+                <div class="grid-2">
+                    <div class="criteria-box">
+                        <h4>Table A: Content (Maximum 6 Marks)</h4>
+                        <ul>
+                            <li><strong>Band 4 (5–6 marks):</strong> Task completed fully; highly relevant response; points well developed with appropriate detail and register.</li>
+                            <li><strong>Band 3 (3–4 marks):</strong> Task completed in general; mostly relevant with straightforward points; register generally appropriate.</li>
+                            <li><strong>Band 2 (1–2 marks):</strong> Partial completion; some irrelevance or repetitive ideas; inappropriate register.</li>
+                            <li><strong>Band 1 (0 marks):</strong> No creditable content.</li>
+                        </ul>
+                    </div>
+                    <div class="criteria-box">
+                        <h4>Table B: Language (Maximum 9 Marks)</h4>
+                        <ul>
+                            <li><strong>Band 4 (7–9 marks):</strong> Excellent accuracy in Devanagari grammar, spelling, and matras; varied vocabulary; complex sentence structures; cohesive linking.</li>
+                            <li><strong>Band 3 (4–6 marks):</strong> Mostly accurate; common structures sound; occasional matra/spelling slips that do not impede communication.</li>
+                            <li><strong>Band 2 (1–3 marks):</strong> Frequent grammatical/matra errors; limited vocabulary; basic sentence patterns.</li>
+                            <li><strong>Band 1 (0 marks):</strong> Insufficient language to award marks.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detailed Answers for Each Exercise from Paper Definition -->
+            {% for ex in paper.exercises %}
+            <div class="ms-exercise-card">
+                <div class="ms-ex-header">
+                    <h3>{{ ex.title or ex.exercise_title }}</h3>
+                    <span class="marks-badge">[{{ ex.total_marks or ex.marks }} Marks]</span>
+                </div>
+
+                {% if ex.type == 'short_answer' %}
+                <div class="ms-answers-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 15%;">Question</th>
+                                <th style="width: 65%;">Acceptable Answers / मान्य उत्तर</th>
+                                <th style="width: 20%;">Marks</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in ex.questions %}
+                            <tr>
+                                <td><strong>{{ item.q_num }}</strong></td>
+                                <td class="hindi-text">{{ item.criteria or item.answer }}</td>
+                                <td><strong>{{ item.marks }}</strong></td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+                {% elif ex.type == 'matching' %}
+                <div class="ms-answers-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 15%;">Question</th>
+                                <th style="width: 20%;">Key / सही विकल्प</th>
+                                <th style="width: 65%;">Rationale / व्याख्या</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in ex.questions %}
+                            <tr>
+                                <td><strong>{{ item.id }}</strong></td>
+                                <td><span class="key-badge">{{ item.correct or item.key }}</span></td>
+                                <td>{{ item.explanation }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+                {% elif ex.type == 'note_making' %}
+                <div class="ms-headings-list">
+                    {% for h in ex.headings %}
+                    <div class="ms-heading-block">
+                        <h4>{{ h.heading or h.title }} [{{ h.allocated_marks or h.marks }} Marks]</h4>
+                        <ul>
+                            {% for pt in h.acceptable_points or h.points %}
+                            <li class="hindi-text">{{ pt }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                {% elif ex.type == 'mcq' %}
+                <div class="ms-answers-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 15%;">Question</th>
+                                <th style="width: 20%;">Key / सही विकल्प</th>
+                                <th style="width: 65%;">Rationale / व्याख्या</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in ex.questions %}
+                            <tr>
+                                <td><strong>{{ item.q_num }}</strong></td>
+                                <td><span class="key-badge">{{ item.correct or item.key }}</span></td>
+                                <td>{{ item.explanation }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+                {% elif 'writing' in ex.type %}
+                <div class="writing-ms-guidance">
+                    <p style="margin-bottom: 8px;"><strong>Mark Allocation:</strong> Total: 15 Marks (Content: 6 Marks; Language: 9 Marks)</p>
+                    <p style="margin-bottom: 8px;"><strong>Expected Word Count:</strong> {{ ex.word_limit or "120–160 शब्द" }}</p>
+                    <div class="rubric-bullets">
+                        <strong>Specific Content Descriptors:</strong>
+                        {% if ex.mark_scheme and ex.mark_scheme.content_descriptors %}
+                        <ul>
+                            {% for desc in ex.mark_scheme.content_descriptors %}
+                            <li class="hindi-text">{{ desc }}</li>
+                            {% endfor %}
+                        </ul>
+                        {% endif %}
+                        <strong style="margin-top: 10px; display: block;">Specific Language Descriptors:</strong>
+                        {% if ex.mark_scheme and ex.mark_scheme.language_descriptors %}
+                        <ul>
+                            {% for desc in ex.mark_scheme.language_descriptors %}
+                            <li class="hindi-text">{{ desc }}</li>
+                            {% endfor %}
+                        </ul>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+
+        {% endif %}
+
+    </div>
+
+    <script src="/static/js/main.js"></script>
+</body>
+</html>
