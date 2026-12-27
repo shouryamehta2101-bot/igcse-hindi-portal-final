@@ -7,7 +7,6 @@ from playwright.async_api import async_playwright
 
 from generator import get_all_preset_papers, get_paper_by_id, generate_custom_paper, evaluate_student_answers
 
-# Auto-detect whether templates/static are inside folders or in the root!
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 TEMPLATES_DIR = os.path.join(BASE_DIR, 'templates') if os.path.exists(os.path.join(BASE_DIR, 'templates', 'index.html')) else BASE_DIR
 STATIC_DIR = os.path.join(BASE_DIR, 'static') if os.path.exists(os.path.join(BASE_DIR, 'static', 'css', 'styles.css')) else BASE_DIR
@@ -19,7 +18,6 @@ app = Flask(
     static_url_path='/static'
 )
 
-# Route fallbacks for CSS and JS whether called from /styles.css or /static/css/styles.css
 @app.route('/styles.css')
 @app.route('/static/css/styles.css')
 def serve_styles():
@@ -30,7 +28,7 @@ def serve_styles():
 @app.route('/main.js')
 @app.route('/static/js/main.js')
 def serve_main_js():
-    if os.path.exists(os.path.join(BASE_DIR, 'static', 'js', 'main.js')):
+    if os.path.exists(os.path.join(BASE_DIR, 'static', 'js'), 'main.js')):
         return send_from_directory(os.path.join(BASE_DIR, 'static', 'js'), 'main.js')
     return send_from_directory(BASE_DIR, 'main.js')
 
