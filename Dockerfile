@@ -6,8 +6,9 @@ ENV PYTHONUNBUFFERED=1 \
 
 WORKDIR /app
 
-# Install system dependencies & Devanagari fonts for Cambridge PDF rendering
+# Install system dependencies and Devanagari fonts
 RUN apt-get update && apt-get install -y --no-install-recommends \
+    libatomic1 \
     fonts-dejavu \
     fonts-noto-core \
     fonts-noto-cjk \
@@ -21,7 +22,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Install Playwright Chromium headless browser with system dependencies
+# Install Playwright Chromium and system dependencies
 RUN playwright install --with-deps chromium
 
 # Copy application code
