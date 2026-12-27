@@ -28,7 +28,7 @@ def serve_styles():
 @app.route('/main.js')
 @app.route('/static/js/main.js')
 def serve_main_js():
-    if os.path.exists(os.path.join(BASE_DIR, 'static', 'js'), 'main.js')):
+    if os.path.exists(os.path.join(BASE_DIR, 'static', 'js', 'main.js')):
         return send_from_directory(os.path.join(BASE_DIR, 'static', 'js'), 'main.js')
     return send_from_directory(BASE_DIR, 'main.js')
 
