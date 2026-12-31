@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ paper.title }} - अंक योजना (Mark Scheme) - Cambridge Assessment</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        @page {
+            size: A4 portrait;
+            margin: 18mm 16mm 18mm 16mm;
+            @bottom-left {
+                content: "© Cambridge University Press & Assessment {{ paper.year or 2026 }}";
+                font-family: 'Times New Roman', Times, serif;
+                font-size: 8.5pt;
+            }
+            @bottom-right {
+                content: "[अंक योजना / Mark Scheme";
+                font-family: 'Times New Roman', Times, serif;
+                font-size: 8.5pt;
+            }
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 10.5pt;
+            line-height: 1.45;
+            color: #000;
+            background: #fff;
+            -webkit-print-color-adjust: exact;
+        }
+        .devanagari {
+            font-family: 'Noto Sans Devanagari', 'Arial Unicode MS', sans-serif;
+            line-height: 1.6;
+        }
+        .page-break {
+            page-break-before: always !important;
+            break-before: page !important;
+            clear: both;
+        }
+        .header-running {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1.5px solid #000;
+            padding-bottom: 4px;
+            margin-bottom: 14px;
+            font-size: 9pt;
+        }
+        .title-block {
+            text-align: center;
+            margin-bottom: 16px;
+            border-bottom: 1px solid #000;
+            padding-bottom: 12px;
+        }
+        .title-large {
+            font-size: 14pt;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+        .meta-line {
+            font-size: 11pt;
+            margin-top: 4px;
+            font-weight: bold;
+        }
+        table.ms-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 18px;
+            font-size: 10pt;
+        }
+        table.ms-table th, table.ms-table td {
+            border: 1px solid #000;
+            padding: 6px 8px;
+            vertical-align: top;
+        }
+        table.ms-table th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+            text-align: left;
+        }
+        .col-q { width: 14%; font-weight: bold; text-align: center; }
+        .col-ans { width: 68%; }
+        .col-marks { width: 18%; text-align: center; font-weight: bold; }
+        .exercise-banner {
+            background-color: #e6e6e6;
+            font-weight: bold;
+            padding: 6px 10px;
+            border: 1px solid #000;
+            margin-top: 14px;
+            margin-bottom: 6px;
+            font-family: 'Noto Sans Devanagari', sans-serif;
+            font-size: 11pt;
+        }
+        .rubric-note {
+            font-size: 9pt;
+            font-style: italic;
+            color: #333;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header-running">
+        <span><strong>0549/01</strong></span>
+        <span>Cambridge IGCSE &ndash; Mark Scheme / अंक योजना</span>
+        <span>{{ paper.year or 2026 }}</span>
+    </div>
+
+    <div class="title-block">
+        <div class="title-large">केंब्रिज असेसमेंट इंटरनेशनल एजुकेशन (Cambridge Assessment)</div>
+        <div class="meta-line devanagari">{{ paper.title }}</div>
+        <div style="font-size: 10.5pt; margin-top: 4px;">अंक योजना (MARK SCHEME) &bull; अधिकतम अंक (Maximum Mark): 60</div>
+    </div>
+
+    <!-- EXERCISE 1 -->
+    {% set ex1 = paper.exercises[0] %}
+    <div class="exercise-banner devanagari">
+        {{ ex1.title }} [कुल अंक: {{ ex1.total_marks }}]
+    </div>
+    <table class="ms-table">
+        <thead>
+            <tr>
+                <th class="col-q">प्रश्न</th>
+                <th class="col-ans">स्वीकार्य उत्तर एवं मूल्यांकन निर्देश</th>
+                <th class="col-marks">अंक</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for q in ex1.questions %}
+            <tr>
+                <td class="col-q devanagari">प्रश्न {{ q.q_num }}</td>
+                <td class="col-ans devanagari" style="white-space: pre-line;">{{ q.criteria }}</td>
+                <td class="col-marks">[{{ q.marks }}]</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <!-- EXERCISE 2 -->
+    {% set ex2 = paper.exercises[1] %}
+    <div class="exercise-banner devanagari">
+        {{ ex2.title }} [कुल अंक: {{ ex2.total_marks }}]
+    </div>
+    <table class="ms-table">
+        <thead>
+            <tr>
+                <th class="col-q">प्रश्न</th>
+                <th class="col-ans">सही उत्तर (कुंजी) एवं स्पष्टीकरण</th>
+                <th class="col-marks">अंक</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for q in ex2.questions %}
+            <tr>
+                <td class="col-q">7({{ q.id.replace('7','').replace('(','').replace(')','') }})</td>
+                <td class="col-ans devanagari">
+                    <strong>विकल्प {{ q.correct }}</strong> &mdash; {{ q.explanation }}
+                </td>
+                <td class="col-marks">[1]</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="page-break"></div>
+    <div class="header-running">
+        <span><strong>0549/01</strong></span>
+        <span>Cambridge IGCSE &ndash; Mark Scheme / अंक योजना</span>
+        <span>{{ paper.year or 2026 }}</span>
+    </div>
+
+    <!-- EXERCISE 3 -->
+    {% set ex3 = paper.exercises[2] %}
+    <div class="exercise-banner devanagari">
+        {{ ex3.title }} [कुल अंक: {{ ex3.total_marks }}]
+    </div>
+    <table class="ms-table">
+        <thead>
+            <tr>
+                <th class="col-q" style="width: 25%;">शीर्षक</th>
+                <th class="col-ans" style="width: 60%;">स्वीकार्य बिंदु (कोई भी दिए गए बिंदु स्वीकार्य हैं)</th>
+                <th class="col-marks" style="width: 15%;">अंक</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for h in ex3.headings %}
+            <tr>
+                <td class="devanagari" style="font-weight: bold;">{{ h.heading }}</td>
+                <td class="col-ans devanagari">
+                    <ul style="margin-left: 16px; line-height: 1.5;">
+                        {% for pt in h.acceptable_points %}
+                        <li>{{ pt }}</li>
+                        {% endfor %}
+                    </ul>
+                </td>
+                <td class="col-marks">[{{ h.allocated_marks }}]</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <!-- EXERCISE 4 -->
+    {% set ex4 = paper.exercises[3] %}
+    <div class="exercise-banner devanagari">
+        {{ ex4.title }} [कुल अंक: {{ ex4.total_marks }}]
+    </div>
+    <table class="ms-table">
+        <thead>
+            <tr>
+                <th class="col-q">प्रश्न</th>
+                <th class="col-ans">सही विकल्प (कुंजी) एवं औचित्य</th>
+                <th class="col-marks">अंक</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for q in ex4.questions %}
+            <tr>
+                <td class="col-q">प्रश्न {{ q.q_num }}</td>
+                <td class="col-ans devanagari">
+                    <strong>विकल्प {{ q.correct }}</strong> &mdash; {{ q.explanation }}
+                </td>
+                <td class="col-marks">[1]</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="page-break"></div>
+    <div class="header-running">
+        <span><strong>0549/01</strong></span>
+        <span>Cambridge IGCSE &ndash; Mark Scheme / अंक योजना</span>
+        <span>{{ paper.year or 2026 }}</span>
+    </div>
+
+    <!-- EXERCISES 5 & 6 GENERIC CRITERIA (TABLES A & B) -->
+    <div class="exercise-banner devanagari">
+        अभ्यास 5 एवं अभ्यास 6: लेखन मूल्यांकन मानदंड (Cambridge Generic Marking Tables A &amp; B)
+    </div>
+    <div class="rubric-note devanagari">
+        प्रत्येक लेखन कार्य (अभ्यास 5 और 6) का मूल्यांकन दो स्वतंत्र भागों में किया जाता है: अंतर्वस्तु (Content - 6 अंक) तथा भाषा (Language - 9 अंक)। कुल: 15 + 15 = 30 अंक।
+    </div>
+
+    <table class="ms-table">
+        <thead>
+            <tr>
+                <th style="width: 15%;">अंक वर्ग</th>
+                <th style="width: 42%;">तालिका क: अंतर्वस्तु (Content - अधिकतम 6 अंक)</th>
+                <th style="width: 43%;">तालिका ख: भाषा (Language - अधिकतम 9 अंक)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td style="font-weight: bold; text-align: center;">उत्कृष्ट स्तर<br>(Band 1)</td>
+                <td class="devanagari">
+                    <strong>5–6 अंक:</strong>
+                    <ul style="margin-left: 14px; font-size: 9.5pt;">
+                        <li>कार्य पूरी तरह संपन्न; सभी संकेत-बिंदुओं का सविस्तार एवं सटीक समावेश।</li>
+                        <li>पाठ-प्रारूप (ईमेल/आलेख) एवं पाठक-वर्ग के अनुकूल उत्कृष्ट और स्वाभाविक शैली।</li>
+                        <li>विचारों का परिपक्व और तार्किक विकास।</li>
+                    </ul>
+                </td>
+                <td class="devanagari">
+                    <strong>7–9 अंक:</strong>
+                    <ul style="margin-left: 14px; font-size: 9.5pt;">
+                        <li>समृद्ध, विविध एवं सटीक शब्दावली का स्वाभाविक प्रयोग।</li>
+                        <li>सरल और जटिल दोनों प्रकार के वाक्यों का उत्कृष्ट संयोजन।</li>
+                        <li>व्याकरण, वर्तनी और विराम-चिह्नों की उच्च कोटि की शुद्धता।</li>
+                        <li>सुव्यवस्थित अनुच्छेदों का प्रभावी गठन।</li>
+                    </ul>
+                </td>
+            </tr>
+            <tr>
+                <td style="font-weight: bold; text-align: center;">संतोषजनक स्तर<br>(Band 2)</td>
+                <td class="devanagari">
+                    <strong>3–4 अंक:</strong>
+                    <ul style="margin-left: 14px; font-size: 9.5pt;">
+                        <li>कार्य सामान्यतः पूर्ण; अधिकांश संकेत-बिंदुओं का समावेश।</li>
+                        <li>प्रारूप एवं शैली संतोषजनक, यद्यपि कुछ स्थानों पर असंगतता।</li>
+                        <li>विचार स्पष्ट किंतु सीमित विस्तार।</li>
+                    </ul>
+                </td>
+                <td class="devanagari">
+                    <strong>4–6 अंक:</strong>
+                    <ul style="margin-left: 14px; font-size: 9.5pt;">
+                        <li>दैनिक शब्दावली का उचित प्रयोग; कुछ कम प्रचलित शब्दों का प्रयास।</li>
+                        <li>वाक्य-विन्यास सामान्यतः शुद्ध; कुछ व्याकरणिक त्रुटियाँ परंतु अर्थ स्पष्ट।</li>
+                        <li>अनुच्छेदों का सामान्य विभाजन एवं संयोजकों का प्रयोग।</li>
+                    </ul>
+                </td>
+            </tr>
+            <tr>
+                <td style="font-weight: bold; text-align: center;">प्रारंभिक स्तर<br>(Band 3)</td>
+                <td class="devanagari">
+                    <strong>1–2 अंक:</strong>
+                    <ul style="margin-left: 14px; font-size: 9.5pt;">
+                        <li>कार्य केवल आंशिक रूप से संपन्न; संकेत-बिंदु छूटे हुए या अप्रासंगिक।</li>
+                        <li>पाठ-प्रारूप का अभाव।</li>
+                    </ul>
+                </td>
+                <td class="devanagari">
+                    <strong>1–3 अंक:</strong>
+                    <ul style="margin-left: 14px; font-size: 9.5pt;">
+                        <li>सीमित शब्दावली और साधारण वाक्य-संरचना।</li>
+                        <li>बारंबार व्याकरण एवं वर्तनी की त्रुटियाँ जो संप्रेषण में बाधा डालती हैं।</li>
+                    </ul>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>
