@@ -1,8 +1,7 @@
 FROM python:3.11-slim
 
 ENV PYTHONUNBUFFERED=1 \
-    DEBIAN_FRONTEND=noninteractive \
-    PORT=5000
+    DEBIAN_FRONTEND=noninteractive
 
 WORKDIR /app
 
@@ -28,6 +27,9 @@ RUN playwright install --with-deps chromium
 # Copy application code
 COPY . .
 
-EXPOSE 5000
+# Render dynamically sets $PORT (defaults to 10000)
+ENV PORT=10000
+EXPOSE 10000
 
-CMD ["gunicorn", "app:app", "--workers", "2", "--bind", "0.0.0.0:5000", "--timeout", "120"]
+# Use sh -c to expand $PORT dynamically so Render's port probe always succeeds
+CMD ["sh", "-c", "gunicorn app:app --workers 2 --bind 0.0.0.0:${PORT:-10000} --timeout 120"]
