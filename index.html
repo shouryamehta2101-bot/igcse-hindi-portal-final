@@ -196,8 +196,11 @@
                         <a href="/paper/{{ paper.id }}?mode=interactive" class="btn btn-primary btn-sm" title="Interactive digital exam mode with instant scoring">
                             <span class="material-symbols-outlined btn-icon">laptop_chromebook</span>Interactive Exam
                         </a>
-                        <button onclick="downloadPaperPDF('{{ paper.id }}', this)" class="btn btn-download btn-sm" title="Download official board examination booklet PDF with proper formatting">
+                        <button onclick="downloadPaperPDF('{{ paper.id }}', this)" class="btn btn-download btn-sm" title="Download official board examination booklet PDF">
                             <span class="material-symbols-outlined btn-icon">download</span>Download Paper (PDF)
+                        </button>
+                        <button onclick="downloadMarkSchemePDF('{{ paper.id }}', this)" class="btn btn-secondary btn-sm" style="border: 1px solid #78716c;" title="Download official Cambridge Mark Scheme (अंक योजना) PDF">
+                            <span class="material-symbols-outlined btn-icon">fact_check</span>Mark Scheme (PDF)
                         </button>
                         <a href="/paper/{{ paper.id }}/official_booklet" class="btn btn-outline btn-sm" title="Preview official board examination booklet layout">
                             <span class="material-symbols-outlined btn-icon">visibility</span>Preview Booklet
