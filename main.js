@@ -80,6 +80,44 @@ async function downloadPaperPDF(paperId, btnElement) {
     }
 }
 
+// Download Official Cambridge Mark Scheme (अंक योजना) PDF
+async function downloadMarkSchemePDF(paperId, btnElement) {
+    const originalText = btnElement ? btnElement.innerHTML : '';
+    if (btnElement) {
+        btnElement.disabled = true;
+        btnElement.innerHTML = '<span class="material-symbols-outlined btn-icon" style="animation: spin 1s linear infinite;">sync</span> Preparing MS...';
+    }
+
+    try {
+        const response = await fetch(`/api/download_pdf/${paperId}?mode=mark_scheme`);
+        if (!response.ok) {
+            throw new Error(`Server returned status ${response.status}`);
+        }
+
+        const blob = await response.blob();
+        const blobUrl = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.style.display = 'none';
+        a.href = blobUrl;
+        a.download = `Cambridge_IGCSE_Hindi_0549_${paperId}_Mark_Scheme.pdf`;
+        document.body.appendChild(a);
+        a.click();
+        
+        setTimeout(() => {
+            document.body.removeChild(a);
+            window.URL.revokeObjectURL(blobUrl);
+        }, 500);
+    } catch (err) {
+        console.error('Mark scheme download fallback:', err);
+        window.open(`/paper/${paperId}/mark_scheme`, '_blank');
+    } finally {
+        if (btnElement) {
+            btnElement.disabled = false;
+            btnElement.innerHTML = originalText;
+        }
+    }
+}
+
 function updateWordCount(textarea, counterId) {
     const text = textarea.value.trim();
     const count = text.length > 0 ? text.split(/\s+/).length : 0;
