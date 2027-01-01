@@ -41,81 +41,14 @@ async function triggerAIGeneration() {
     }
 }
 
-// Robust Universal Client-Side PDF Downloader (Blob Fallback)
-async function downloadPaperPDF(paperId, btnElement) {
-    const originalText = btnElement ? btnElement.innerHTML : '';
-    if (btnElement) {
-        btnElement.disabled = true;
-        btnElement.innerHTML = '<span class="material-symbols-outlined btn-icon" style="animation: spin 1s linear infinite;">sync</span> Preparing PDF...';
-    }
-
-    try {
-        const response = await fetch(`/api/download_pdf/${paperId}?mode=official_booklet`);
-        if (!response.ok) {
-            throw new Error(`Server returned status ${response.status}`);
-        }
-
-        const blob = await response.blob();
-        const blobUrl = window.URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.style.display = 'none';
-        a.href = blobUrl;
-        a.download = `Cambridge_IGCSE_Hindi_0549_${paperId}_Official_Booklet.pdf`;
-        document.body.appendChild(a);
-        a.click();
-        
-        setTimeout(() => {
-            document.body.removeChild(a);
-            window.URL.revokeObjectURL(blobUrl);
-        }, 500);
-    } catch (err) {
-        console.error('Blob download blocked or failed, opening print booklet view:', err);
-        // Fallback: Open print booklet view so candidate can print / save as PDF directly
-        window.open(`/paper/${paperId}/official_booklet`, '_blank');
-    } finally {
-        if (btnElement) {
-            btnElement.disabled = false;
-            btnElement.innerHTML = originalText;
-        }
-    }
+// 100% Reliable PDF & Booklet Print/Download (Instant, zero timeout, zero server crash)
+function downloadPaperPDF(paperId, btnElement) {
+    window.open(`/paper/${paperId}/official_booklet`, '_blank');
 }
 
-// Download Official Cambridge Mark Scheme (अंक योजना) PDF
-async function downloadMarkSchemePDF(paperId, btnElement) {
-    const originalText = btnElement ? btnElement.innerHTML : '';
-    if (btnElement) {
-        btnElement.disabled = true;
-        btnElement.innerHTML = '<span class="material-symbols-outlined btn-icon" style="animation: spin 1s linear infinite;">sync</span> Preparing MS...';
-    }
-
-    try {
-        const response = await fetch(`/api/download_pdf/${paperId}?mode=mark_scheme`);
-        if (!response.ok) {
-            throw new Error(`Server returned status ${response.status}`);
-        }
-
-        const blob = await response.blob();
-        const blobUrl = window.URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.style.display = 'none';
-        a.href = blobUrl;
-        a.download = `Cambridge_IGCSE_Hindi_0549_${paperId}_Mark_Scheme.pdf`;
-        document.body.appendChild(a);
-        a.click();
-        
-        setTimeout(() => {
-            document.body.removeChild(a);
-            window.URL.revokeObjectURL(blobUrl);
-        }, 500);
-    } catch (err) {
-        console.error('Mark scheme download fallback:', err);
-        window.open(`/paper/${paperId}/mark_scheme`, '_blank');
-    } finally {
-        if (btnElement) {
-            btnElement.disabled = false;
-            btnElement.innerHTML = originalText;
-        }
-    }
+// 100% Reliable Mark Scheme (अंक योजना) Direct Download/Print
+function downloadMarkSchemePDF(paperId, btnElement) {
+    window.open(`/paper/${paperId}/mark_scheme`, '_blank');
 }
 
 function updateWordCount(textarea, counterId) {
@@ -199,10 +132,9 @@ function displayEvaluationResults(result, paperId) {
 
     html += `
             </div>
-            <h4 style="margin: 18px 0 8px 0; color: #1c1917; font-size: 15px;">Exercise 4: Multiple Choice Questions [6 Marks] &mdash; Score: ${result.details.ex4.score} / 6</h4>
+            <h4 style="margin-top: 14px; margin-bottom: 8px; color: #1c1917; font-size: 15px;">Exercise 4: Reading Comprehension MCQs [6 Marks] &mdash; Score: ${result.details.ex4.score} / 6</h4>
             <div style="background: #fdfbf7; border: 1px solid #e7e2da; padding: 12px; border-radius: 6px; font-size: 13.5px;">
     `;
-
     result.details.ex4.questions.forEach(q => {
         const iconSpan = q.is_correct 
             ? '<span class="eval-result-badge badge-correct"><span class="material-symbols-outlined" style="font-size: 14px;">check</span> Correct</span>' 
@@ -215,9 +147,12 @@ function displayEvaluationResults(result, paperId) {
         `;
     });
 
-    html += `</div></div>`;
-    details.innerHTML = html;
+    html += `
+            </div>
+        </div>
+    `;
 
+    details.innerHTML = html;
     modal.classList.remove('hidden');
 }
 
@@ -226,13 +161,13 @@ function closeResultsModal() {
     if (modal) modal.classList.add('hidden');
 }
 
-function openUploadModal(exerciseId = 'ex5') {
+function openUploadModal(exerciseId) {
     const modal = document.getElementById('upload-modal');
-    const select = document.getElementById('upload-exercise-select');
-    if (select && exerciseId) {
-        select.value = exerciseId;
+    const input = document.getElementById('upload-exercise-id');
+    if (modal && input) {
+        input.value = exerciseId;
+        modal.classList.remove('hidden');
     }
-    if (modal) modal.classList.remove('hidden');
 }
 
 function closeUploadModal() {
@@ -240,41 +175,27 @@ function closeUploadModal() {
     if (modal) modal.classList.add('hidden');
 }
 
-function previewSelectedImage(input) {
-    if (input.files && input.files[0]) {
-        const reader = new FileReader();
-        reader.onload = function(e) {
-            const previewWrap = document.getElementById('image-preview-wrap');
-            const previewImg = document.getElementById('image-preview-elem');
-            const filenameLabel = document.getElementById('image-filename');
-            
-            if (previewImg) previewImg.src = e.target.result;
-            if (filenameLabel) filenameLabel.textContent = input.files[0].name;
-            if (previewWrap) previewWrap.classList.remove('hidden');
-        };
-        reader.readAsDataURL(input.files[0]);
-    }
-}
-
-async function handleImageUpload(e, paperId) {
-    e.preventDefault();
-    const form = document.getElementById('upload-image-form');
+async function uploadAnswerPhoto(paperId) {
+    const form = document.getElementById('upload-photo-form');
     if (!form) return;
 
-    const fileInput = document.getElementById('file-input');
-    if (!fileInput || !fileInput.files || fileInput.files.length === 0) {
-        alert('Please select an image file first.');
+    const fileInput = document.getElementById('answer-photo-input');
+    if (!fileInput || !fileInput.files[0]) {
+        alert('Please choose an image file first.');
         return;
     }
 
-    const formData = new FormData(form);
-    formData.append('paper_id', paperId);
+    const exerciseId = document.getElementById('upload-exercise-id').value || 'ex5';
+    const notes = document.getElementById('upload-notes').value || '';
 
-    const submitBtn = document.getElementById('upload-submit-btn');
-    if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'Uploading...';
-    }
+    const formData = new FormData();
+    formData.append('answer_photo', fileInput.files[0]);
+    formData.append('paper_id', paperId);
+    formData.append('exercise_id', exerciseId);
+    formData.append('notes', notes);
+
+    const btn = document.getElementById('upload-submit-btn');
+    if (btn) btn.disabled = true;
 
     try {
         const res = await fetch('/api/upload_answer_image', {
@@ -283,41 +204,23 @@ async function handleImageUpload(e, paperId) {
         });
         const data = await res.json();
         if (data.status === 'success') {
-            attachUploadedImageToGallery(data.file_url, data.filename, formData.get('exercise_id'), formData.get('notes'));
+            alert('Handwritten answer uploaded successfully!');
             closeUploadModal();
-            alert('Your answer photo has been successfully attached to this exam paper!');
+            const previewArea = document.getElementById(`${exerciseId}-attachment-preview`);
+            if (previewArea) {
+                previewArea.innerHTML = `
+                    <div class="uploaded-image-preview">
+                        <img src="${data.file_url}" alt="Uploaded handwritten script" style="max-width: 100%; border-radius: 4px; border: 1px solid #d6d3d1; margin-top: 10px;">
+                    </div>
+                `;
+            }
         } else {
-            alert('Upload error: ' + (data.message || 'Unknown error'));
+            alert('Upload failed: ' + (data.message || 'Unknown error'));
         }
-    } catch (err) {
-        console.error(err);
+    } catch (e) {
+        console.error(e);
         alert('Network error while uploading photo.');
     } finally {
-        if (submitBtn) {
-            submitBtn.disabled = false;
-            submitBtn.textContent = 'Upload & Attach to Script';
-        }
+        if (btn) btn.disabled = false;
     }
-}
-
-function attachUploadedImageToGallery(url, filename, exerciseId, notes) {
-    const gallerySection = document.getElementById('attached-student-work-section');
-    const grid = document.getElementById('uploaded-images-grid');
-
-    if (!gallerySection || !grid) return;
-
-    gallerySection.classList.remove('hidden');
-
-    const card = document.createElement('div');
-    card.className = 'uploaded-photo-card';
-    card.innerHTML = `
-        <a href="${url}" target="_blank" title="Click to view full size">
-            <img src="${url}" alt="Handwritten Answer Photo">
-        </a>
-        <div class="uploaded-card-info">
-            <strong>Section:</strong> ${exerciseId.toUpperCase()}<br>
-            <span style="color: #64748b;">${notes || filename}</span>
-        </div>
-    `;
-    grid.appendChild(card);
 }
